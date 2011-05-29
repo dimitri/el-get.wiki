@@ -9,12 +9,12 @@ The mailing list archive is at [gmane.emacs.el-get.devel](http://blog.gmane.org/
 An el-get recipe should make code available on the local machine as though it were packaged with Emacs.  With very few exceptions, Emacs' own packages:
 
 1. Are loaded only *on-demand* via [`autoload`](http://www.gnu.org/software/emacs/elisp/html_node/Autoload.html)
-1. *Do not* make features (such as minor mode and color theme) *globally active*;
+1. Do *not* make features (such as minor mode and color theme) *globally active*;
 1. *Do* make features *globally available* (e.g. via autoloads);
 1. *Do* make features *selectively active* (e.g., activating a major mode based on filename) when that reflects popular practice.
 
 If a package does not follow these principles "by itself", **please try to get the package maintainer to fix that before submitting a recipe that attempts to compensate**.  If you can't get the package maintainer to make adjustments in a timely fashion, the following compensations in recipes are allowed and encouraged:
-i
+
 1. Major modes can be added to `auto-mode-alist` for *commonly-used, unambigous* file patterns.
 1. A `:pre-init` or `:post-init` may call `(autoload ...)` "manually"
 
