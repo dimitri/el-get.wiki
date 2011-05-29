@@ -22,9 +22,9 @@ By default, el-get automatically compiles autoloads for any package written with
 
 ### Portability
 
-Having recipes that work somewhere is a higher priority than making sure that recipes work everywhere (e.g. on Windows).  That said, portable recipes are encouraged, and it's often straightforward to make recipes completely portable.  Recipes for simple packages will often be portable "automagically," if you just let el-get do what it does naturally: byte-compile the files, put them in the load path, prepare autoloads, make `.texi` files accessible to the \`M-x info' system, etc.  
+Having recipes that work _somewhere_ is definitely a higher priority than making sure that recipes work _everywhere_.  That said, portable recipes are encouraged, and it's often straightforward to make recipes completely portable.  Recipes for simple packages will often be portable "automagically," if you just let el-get do what it does naturally: byte-compile the files, put them in the load path, prepare autoloads, make `.texi` files accessible to the \`M-x info' system, etc.  
 
-When installation is more complex, it's helpful to use Emacs itself as a portability layer, and especially to avoid using `make` if possible.  In in these cases, a Makefile is often just a thin layer over some invocations of Emacs itself anyway, which makes it relatively easy to skip `make` altogether and invoke Emacs directly from your recipe.   You can get the full path to Emacs itself by using the variable `el-get-emacs` in a recipe's `:build` field.   The following recipe shows how you can use `el-get-emacs` to invoke Emacs twice:
+When installation is more complex, it's helpful to use Emacs itself as a portability layer, and especially to avoid using `make` (often not present on Windows) if possible.  In in these cases, a Makefile is often just a thin layer over some invocations of Emacs anyway, which makes it relatively easy to skip `make` altogether and invoke Emacs directly from your recipe.   You can get the full path to Emacs itself by using the variable `el-get-emacs` in a recipe's `:build` field.   The following recipe shows how you can use `el-get-emacs` to invoke Emacs twice in a `:build` step:
 
 ```#lisp
 (:name apel
