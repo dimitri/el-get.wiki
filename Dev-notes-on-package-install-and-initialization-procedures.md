@@ -65,4 +65,16 @@ Finally, run `el-get-post-init-hooks`, which will usually be just
 `el-get-post-init-message`, except for when this hook is used to daisy
 chain asynchronous installs and updates.
 
+# Dependencies
+
+Calculated by `el-get-dependencies`.
+
+Use by:
+
+- `el-get-init`: init all dependencies before the package itself.
+- `el-get-install`: install dependencies before the package itself.
+- `el-get-update`: installs any new dependencie before updating.
+- `el-get-cleanup`: decide what to keep.
+- `el-get-init-and-install`: like `el-get-init` and `el-get-install`.
+
 [s]: http://www.gnu.org/software/emacs/manual/html_node/elisp/Sentinels.html
