@@ -9,9 +9,9 @@ The lisp snippets for installing el-get download the full el-get installer via h
    (eval-print-last-sexp)))
 ```
 
- but Emacs doesn't support https out of the box on Windows. As mentioned [here][gnutls], the needed dlls can be retrieved from http://sourceforge.net/projects/ezwinports/files/. 
+but the GNU Emacs releases for versions 25 and below don't support https out of the box on Windows.  As of Emacs 26, the official GNU release does include the gnutls dlls (unless you choose the `no-deps` zip file), so the extra steps below are no longer needed.  As mentioned [here][gnutls], the needed dlls can be retrieved from http://sourceforge.net/projects/ezwinports/files/. 
 
-- Extract the `dll`s in `bin` from `gnutls-3.0.9-w32-bin.zip` into Emacs' `bin/`
+- Extract the `dll`s in `bin` from `gnutls-3.4.15-w32-bin.zip` into Emacs' `bin/`
     - but **not** the .exe files, otherwise you might hit [emacs bug 15905][15905]. 
 - You will need to restart Emacs so it can notice the new dlls.
 
